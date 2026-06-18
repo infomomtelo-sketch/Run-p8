@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RunP8 — AI Tools for Working Professionals</title>
+<meta name="description" content="RunP8 builds AI-powered software for professionals who do real work. Compliance, property management, legal, care facilities, and more.">
+<meta property="og:title" content="RunP8 — AI Tools for Working Professionals">
+<meta property="og:description" content="Eight products. One mission: make AI actually useful for the professions that keep everything running.">
+<meta property="og:url" content="https://runp8.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0d0d0d;
+  --paper:#f7f6f2;
+  --mid:#e8e6e0;
+  --sub:#888;
+  --accent:#1a1a1a;
+  --green:#2dd4a0;
+  --font-display:'Syne',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,246,242,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--mid);}
+.nav-logo{font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-0.03em;display:flex;align-items:center;gap:8px;}
+.nav-logo-dot{width:8px;height:8px;border-radius:50%;background:var(--green);}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-link{font-size:13.5px;color:var(--sub);font-weight:500;transition:color 0.15s;}
+.nav-link:hover{color:var(--ink);}
+.nav-cta{padding:8px 18px;background:var(--ink);color:var(--paper);border-radius:99px;font-size:13px;font-weight:600;font-family:var(--font-body);transition:opacity 0.15s;}
+.nav-cta:hover{opacity:0.82;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 32px 80px;position:relative;overflow:hidden;}
+.hero-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sub);margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--sub);}
+.hero-headline{font-family:var(--font-display);font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;margin-bottom:36px;max-width:900px;}
+.hero-headline em{font-style:normal;color:var(--green);}
+.hero-body{font-size:clamp(1rem,2vw,1.2rem);color:var(--sub);max-width:480px;line-height:1.7;margin-bottom:48px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+.btn-primary{padding:14px 28px;background:var(--ink);color:var(--paper);border-radius:99px;font-size:14px;font-weight:600;font-family:var(--font-body);transition:opacity 0.15s;display:inline-block;}
+.btn-primary:hover{opacity:0.82;}
+.btn-ghost{padding:14px 28px;border:1.5px solid var(--mid);border-radius:99px;font-size:14px;font-weight:600;color:var(--sub);font-family:var(--font-body);transition:all 0.15s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+.hero-bg{position:absolute;top:0;right:-10%;width:55%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(45,212,160,0.06) 100%);pointer-events:none;}
+.hero-grid{position:absolute;top:0;right:0;width:50%;height:100%;opacity:0.03;background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+.hero-count{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid var(--mid);}
+.hero-count-item{}
+.hero-count-num{font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-0.03em;}
+.hero-count-label{font-size:12px;color:var(--sub);margin-top:2px;}
+
+/* ── TICKER ── */
+.ticker{border-top:1px solid var(--mid);border-bottom:1px solid var(--mid);padding:14px 0;overflow:hidden;background:var(--ink);color:var(--paper);}
+.ticker-inner{display:flex;gap:0;animation:tick 22s linear infinite;width:max-content;}
+.ticker-item{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:0 32px;white-space:nowrap;opacity:0.7;}
+.ticker-item span{color:var(--green);margin-right:8px;}
+
+.product-icon-text{font-family:var(--font-display);font-size:13px;font-weight:800;letter-spacing:0.05em;color:var(--sub);margin-bottom:16px;opacity:0.5;}
+.product-card.featured .product-icon-text{color:rgba(255,255,255,0.4);}
+.who-icon-text{font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--green);margin-bottom:14px;letter-spacing:0.05em;}
+.tick-dot{color:var(--green);margin-right:8px;font-size:8px;vertical-align:middle;}
+
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── PRODUCTS ── */
+.products{padding:100px 32px;max-width:1100px;margin:0 auto;}
+.section-eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sub);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--sub);}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:12px;line-height:1.05;}
+.section-sub{font-size:15px;color:var(--sub);max-width:480px;line-height:1.7;margin-bottom:60px;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px;}
+.product-card{background:var(--paper);border:1px solid var(--mid);padding:32px;position:relative;transition:background 0.2s;cursor:pointer;}
+.product-card:hover{background:#fff;}
+.product-card.featured{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.product-card.featured:hover{background:#1a1a1a;}
+.product-num{font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--sub);letter-spacing:0.1em;margin-bottom:20px;}
+.product-card.featured .product-num{color:rgba(255,255,255,0.4);}
+.product-icon{font-size:28px;margin-bottom:16px;}
+.product-name{font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px;}
+.product-domain{font-size:12px;color:var(--green);margin-bottom:12px;font-weight:600;}
+.product-desc{font-size:13.5px;color:var(--sub);line-height:1.6;margin-bottom:20px;}
+.product-card.featured .product-desc{color:rgba(255,255,255,0.55);}
+.product-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.product-tag{font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid var(--mid);color:var(--sub);}
+.product-card.featured .product-tag{border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);}
+.product-arrow{position:absolute;top:32px;right:32px;font-size:18px;color:var(--mid);transition:transform 0.15s;}
+.product-card:hover .product-arrow{transform:translate(3px,-3px);}
+.product-card.featured .product-arrow{color:rgba(255,255,255,0.3);}
+
+/* ── MISSION ── */
+.mission{padding:100px 32px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;}
+.mission-inner{max-width:900px;margin:0 auto;}
+.mission-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.mission-label::before{content:'';width:24px;height:1px;background:rgba(255,255,255,0.3);}
+.mission-text{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,3rem);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:rgba(255,255,255,0.9);}
+.mission-text em{font-style:normal;color:var(--green);}
+.mission-sub{font-size:15px;color:rgba(255,255,255,0.4);max-width:520px;line-height:1.7;margin-top:32px;}
+.mission-bg{position:absolute;bottom:-40%;right:-10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,160,0.08) 0%,transparent 70%);pointer-events:none;}
+
+/* ── WHO ── */
+.who{padding:100px 32px;max-width:1100px;margin:0 auto;}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px;margin-top:48px;}
+.who-card{padding:28px;border:1px solid var(--mid);background:var(--paper);}
+.who-icon{font-size:24px;margin-bottom:14px;}
+.who-title{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;}
+.who-desc{font-size:13px;color:var(--sub);line-height:1.6;}
+
+/* ── ABOUT ── */
+.about{padding:100px 32px;background:#fff;border-top:1px solid var(--mid);border-bottom:1px solid var(--mid);}
+.about-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-text{}
+.about-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sub);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.about-label::before{content:'';width:24px;height:1px;background:var(--sub);}
+.about-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:20px;line-height:1.1;}
+.about-body{font-size:14px;color:var(--sub);line-height:1.8;}
+.about-body p{margin-bottom:14px;}
+.about-creds{display:flex;flex-direction:column;gap:12px;}
+.about-cred{padding:16px 20px;border:1px solid var(--mid);border-radius:8px;background:var(--paper);}
+.about-cred-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.about-cred-sub{font-size:12px;color:var(--sub);}
+
+/* ── CONTACT ── */
+.contact{padding:80px 32px;max-width:640px;margin:0 auto;text-align:center;}
+.contact-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:16px;}
+.contact-sub{font-size:15px;color:var(--sub);line-height:1.7;margin-bottom:36px;}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.contact-link{padding:12px 24px;border:1.5px solid var(--mid);border-radius:99px;font-size:13.5px;color:var(--sub);font-weight:500;transition:all 0.15s;}
+.contact-link:hover{border-color:var(--ink);color:var(--ink);}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--mid);padding:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.footer-logo{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:6px;}
+.footer-logo-dot{width:6px;height:6px;border-radius:50%;background:var(--green);}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;}
+.footer-link{font-size:12px;color:var(--sub);transition:color 0.15s;}
+.footer-link:hover{color:var(--ink);}
+.footer-copy{font-size:12px;color:var(--sub);}
+
+@media(max-width:680px){
+  nav{padding:14px 20px;}
+  .nav-links{gap:16px;}
+  .nav-link:not(:last-child){display:none;}
+  .hero{padding:100px 20px 60px;}
+  .hero-count{gap:24px;}
+  .products{padding:60px 20px;}
+  .products-grid{grid-template-columns:1fr;}
+  .mission{padding:60px 20px;}
+  .who{padding:60px 20px;}
+  .who-grid{grid-template-columns:1fr 1fr;}
+  .about{padding:60px 20px;}
+  .about-inner{grid-template-columns:1fr;gap:40px;}
+  .contact{padding:60px 20px;}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><div class="nav-logo-dot"></div>RunP8</div>
+  <div class="nav-links">
+    <a class="nav-link" href="#products">Products</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#contact">Contact</a>
+    <a class="nav-cta" href="https://skillupapp.app" target="_blank">Try SkillUp →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">RunP8 · AI Software Studio</div>
+  <h1 class="hero-headline">AI tools built for<br><em>real work.</em></h1>
+  <p class="hero-body">We build software for professionals who don't have time for tools that almost work. Eight products. One team. All built on the belief that AI should make your actual job easier.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#products">See all products</a>
+    <a class="btn-ghost" href="https://skillupapp.app" target="_blank">Learn AI with SkillUp</a>
+  </div>
+  <div class="hero-count">
+    <div class="hero-count-item"><div class="hero-count-num">6</div><div class="hero-count-label">Products</div></div>
+    <div class="hero-count-item"><div class="hero-count-num">6</div><div class="hero-count-label">Industries served</div></div>
+    <div class="hero-count-item"><div class="hero-count-num">100%</div><div class="hero-count-label">AI-powered</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span class="tick-dot">◆</span>SkillUp Academy</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>Title22 Compliance</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>TheJudgy</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>RentyApp</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>OwnSite</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>PostPilots</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>SkillUp Academy</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>Title22 Compliance</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>TheJudgy</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>RentyApp</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>OwnSite</div>
+    <div class="ticker-item"><span class="tick-dot">◆</span>PostPilots</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-eyebrow">Products</div>
+  <div class="section-title">Eight tools.<br>One ecosystem.</div>
+  <div class="section-sub">Every RunP8 product is built around a real professional need — not a tech trend.</div>
+  <div class="products-grid">
+
+    <a href="https://skillupapp.app" target="_blank" class="product-card featured">
+      <div class="product-num">01 · Featured</div>
+      <div class="product-icon-text">SA</div>
+      <div class="product-name">SkillUp Academy</div>
+      <div class="product-domain">skillupapp.app</div>
+      <div class="product-desc">AI professional development for legal, finance, healthcare, real estate, RCFE, and property management. Real lessons, live AI practice, completion certificates.</div>
+      <div class="product-tags"><div class="product-tag">Education</div><div class="product-tag">AI Training</div><div class="product-tag">Certificates</div></div>
+      <div class="product-arrow">↗</div>
+    </a>
+
+    <a href="https://title22.app" target="_blank" class="product-card">
+      <div class="product-num">02</div>
+      <div class="product-icon-text">T22</div>
+      <div class="product-name">Title22</div>
+      <div class="product-domain">title22.app</div>
+      <div class="product-desc">California RCFE compliance software. Residents, staff, MAR, incident tracking, and inspection-readiness scoring tied to Title 22 regulations.</div>
+      <div class="product-tags"><div class="product-tag">Compliance</div><div class="product-tag">RCFE</div><div class="product-tag">California</div></div>
+      <div class="product-arrow">↗</div>
+    </a>
+
+    <a href="https://thejudgy.com" target="_blank" class="product-card">
+      <div class="product-num">03</div>
+      <div class="product-icon-text">JG</div>
+      <div class="product-name">TheJudgy</div>
+      <div class="product-domain">thejudgy.com</div>
+      <div class="product-desc">AI advice and conflict resolution in a courtroom format. Get a straight answer from The Judgy, or bring both sides to JudgyGPT for a real ruling.</div>
+      <div class="product-tags"><div class="product-tag">AI Advice</div><div class="product-tag">Conflict</div><div class="product-tag">Entertainment</div></div>
+      <div class="product-arrow">↗</div>
+    </a>
+
+    <a href="https://rentyapp.net" target="_blank" class="product-card">
+      <div class="product-num">04</div>
+      <div class="product-icon-text">RY</div>
+      <div class="product-name">RentyApp</div>
+      <div class="product-domain">rentyapp.net</div>
+      <div class="product-desc">Property management software with AI assistant. Properties, tenants, leases, applications, maintenance requests, and AI-generated summaries.</div>
+      <div class="product-tags"><div class="product-tag">Property Mgmt</div><div class="product-tag">AI Assistant</div><div class="product-tag">Tenants</div></div>
+      <div class="product-arrow">↗</div>
+    </a>
+
+    <a href="https://ownsite.app" target="_blank" class="product-card">
+      <div class="product-num">05</div>
+      <div class="product-icon-text">OS</div>
+      <div class="product-name">OwnSite</div>
+      <div class="product-domain">ownsite.app</div>
+      <div class="product-desc">AI website builder powered by Barry-X. Describe your business and get a complete professional website in seconds. No code, no templates.</div>
+      <div class="product-tags"><div class="product-tag">Website Builder</div><div class="product-tag">No Code</div><div class="product-tag">AI</div></div>
+      <div class="product-arrow">↗</div>
+    </a>
+
+    <a href="https://postpilots.xyz" target="_blank" class="product-card">
+      <div class="product-num">06</div>
+      <div class="product-icon-text">PP</div>
+      <div class="product-name">PostPilots</div>
+      <div class="product-domain">postpilots.xyz</div>
+      <div class="product-desc">AI social media caption generator. Paste your topic, pick your platform, get captions built for Instagram, TikTok, LinkedIn, X, and more.</div>
+      <div class="product-tags"><div class="product-tag">Social Media</div><div class="product-tag">Content</div><div class="product-tag">AI Writing</div></div>
+      <div class="product-arrow">↗</div>
+    </a>
+
+
+
+
+
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-bg"></div>
+  <div class="mission-inner">
+    <div class="mission-label">Our mission</div>
+    <div class="mission-text">Most AI tools are built for<br>tech people. <em>We build for<br>everyone else.</em></div>
+    <div class="mission-sub">RCFE administrators, property managers, real estate agents, attorneys, and care workers don't need another chatbot. They need tools that understand their work and make it measurably faster. That's what RunP8 builds.</div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who" id="who">
+  <div class="section-eyebrow">Who we serve</div>
+  <div class="section-title">Built for the<br>professions that matter.</div>
+  <div class="who-grid">
+    <div class="who-card"><div class="who-icon-text">01</div><div class="who-title">RCFE Operators</div><div class="who-desc">Compliance, care plans, incident reports, staff training — all built around Title 22.</div></div>
+    <div class="who-card"><div class="who-icon-text">02</div><div class="who-title">Property Managers</div><div class="who-desc">Tenant management, lease summaries, maintenance coordination, AI-drafted notices.</div></div>
+    <div class="who-card"><div class="who-icon-text">03</div><div class="who-title">Real Estate Agents</div><div class="who-desc">Listing copy, CMAs, market updates, client communications — faster and sharper.</div></div>
+    <div class="who-card"><div class="who-icon-text">04</div><div class="who-title">Legal Professionals</div><div class="who-desc">Contract review, demand letters, case summaries, deposition prep with AI.</div></div>
+    <div class="who-card"><div class="who-icon-text">05</div><div class="who-title">Finance Professionals</div><div class="who-desc">Variance analysis, investment memos, regulatory filings, client reporting.</div></div>
+    <div class="who-card"><div class="who-icon-text">06</div><div class="who-title">Healthcare Workers</div><div class="who-desc">SOAP notes, discharge summaries, care plans, referral letters — documented faster.</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="about-label">About RunP8</div>
+      <div class="about-title">Built by someone who does the work.</div>
+      <div class="about-body">
+        <p>RunP8 was founded by a certified RCFE and CBRC facility administrator based in Fresno, California. The products aren't hypothetical — they come from seeing firsthand what professionals actually need and what existing tools get wrong.</p>
+        <p>Every product in the RunP8 ecosystem is designed around one question: does this make a real professional's day meaningfully easier? If not, we don't ship it.</p>
+        <p>We are a small team building fast. All eight products are live and serving real users today.</p>
+      </div>
+    </div>
+    <div class="about-creds">
+      <div class="about-cred"><div class="about-cred-title">Certified RCFE Administrator</div><div class="about-cred-sub">California Department of Social Services</div></div>
+      <div class="about-cred"><div class="about-cred-title">CBRC Certified</div><div class="about-cred-sub">Community-Based Residential Care</div></div>
+      <div class="about-cred"><div class="about-cred-title">Licensed Property Manager</div><div class="about-cred-sub">Fresno County, California</div></div>
+      <div class="about-cred"><div class="about-cred-title">SkillUp Academy</div><div class="about-cred-sub">AI Professional Development · Vendor approval pending</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-eyebrow" style="justify-content:center;">Contact</div>
+  <div class="contact-title">Get in touch.</div>
+  <div class="contact-sub">Partnership inquiries, vendor approvals, press, or just a question about one of our products — we read everything.</div>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:hello@runp8.com">hello@runp8.com</a>
+    <a class="contact-link" href="https://skillupapp.app" target="_blank">Try SkillUp free</a>
+    <a class="contact-link" href="https://title22.app" target="_blank">Title22 demo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><div class="footer-logo-dot"></div>RunP8</div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://skillupapp.app" target="_blank">SkillUp</a>
+    <a class="footer-link" href="https://title22.app" target="_blank">Title22</a>
+    <a class="footer-link" href="https://thejudgy.com" target="_blank">TheJudgy</a>
+    <a class="footer-link" href="https://rentyapp.net" target="_blank">RentyApp</a>
+    <a class="footer-link" href="https://ownsite.app" target="_blank">OwnSite</a>
+    <a class="footer-link" href="https://postpilots.xyz" target="_blank">PostPilots</a>
+  </div>
+  <div class="footer-copy">© 2026 RunP8. Fresno, California.</div>
+</footer>
+
+</body>
+</html>
